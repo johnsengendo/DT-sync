@@ -132,8 +132,3 @@ pdflatex main && bibtex main && pdflatex main && pdflatex main
 D. Raca, D. Leahy, C. J. Sreenan and J. J. Quinlan, "Beyond Throughput, The
 Next Generation: A 5G Dataset with Channel and Context Metrics," in *Proc. ACM
 MMSys*, 2020, pp. 303–308. Data: <https://github.com/uccmisl/5Gdataset>.
-Please cite the dataset if you use it.
-
-## Citation
-
-If you use this code, please cite our paper (reference to be added).
