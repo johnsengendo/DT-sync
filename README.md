@@ -1,6 +1,6 @@
 # dtsync: Digital–Physical Synchronization for Mobile Network Digital Twins
 
-This repository contains the code to reproduce the experiments and figures of
+The repository contains the code to reproduce the experiments and figures of
 our study on synchronizing a mobile network digital twin (DT) with the physical
 network, evaluated in terms of **information**, **fidelity** and
 **uncertainty**.
