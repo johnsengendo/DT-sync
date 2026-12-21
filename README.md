@@ -111,13 +111,6 @@ python scripts/make_standalone.py figures journal paper
 | `fig_calibration` | Reliability of the twin's uncertainty | one column |
 | `fig_link_adaptation` | Goodput vs BLER for CQI back-off rules | one column |
 
-**5. Compile the paper (optional).**
-
-```bash
-cd paper
-pdflatex main && bibtex main && pdflatex main && pdflatex main
-```
-
 ## Reproducibility notes
 
 - All random draws (train/test splits, random policy, packet loss) use fixed
