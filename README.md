@@ -39,9 +39,6 @@ requirements.txt
 
 - Python 3.10 or newer (tested with 3.13)
 - `git` and `unzip` to download the dataset
-- Optional, for PDFs: a LaTeX distribution with `pgfplots` (e.g. TeX Live).
-  Compiling the full paper also needs `IEEEtran.cls` (included in TeX Live full
-  and on Overleaf).
 
 ```bash
 python -m venv .venv
