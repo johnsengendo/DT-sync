@@ -1,6 +1,6 @@
 # dtsync: Digital–Physical Synchronization for Mobile Network Digital Twins
 
-The repository contains the code to reproduce the experiments and figures of
+The repository contains the code to reproduce the experiments of
 our study on synchronizing a mobile network digital twin (DT) with the physical
 network, evaluated in terms of **information**, **fidelity** and
 **uncertainty**.
@@ -29,37 +29,32 @@ scripts/
   run_experiments.py     runs experiments E1–E5, writes results/
   make_tikz.py           writes pgfplots/TikZ figures from results/ (journal style)
   make_standalone.py     compiles each figure to a standalone .tex + vector PDF
-paper/                   LaTeX sources (IEEEtran): system model, setup, results
-  fig_concept.tex        concept figure (schematic, standalone)
 run_all.sh               runs the complete pipeline
 requirements.txt
 ```
 
 ## Requirements
 
-- Python 3.10 or newer (tested with 3.13)
-- `git` and `unzip` to download the dataset
+- Python 3.10 or newer
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
-
 ## Quick start
 
-Run everything from the repository root:
+Running everything from the repository root:
 
 ```bash
 bash run_all.sh
 ```
 
-This downloads the data, runs all experiments (about one minute on two CPU
-cores), generates the figures and compiles them to PDF.
+This downloads the data, runs all experiments.
 
 ## Step-by-step pipeline
 
-**1. Download the dataset.** The UCC 5G production dataset is cloned from
+**1. Downloading the dataset.** The UCC 5G production dataset is cloned from
 GitHub and unzipped into `data/raw/5G-production-dataset`:
 
 ```bash
@@ -81,41 +76,12 @@ python scripts/run_experiments.py data/raw/5G-production-dataset
 | `E5_timeline.json` | Example trajectories for illustration |
 | `summary.json` | Dataset statistics and fitted AR(1) parameters |
 
-**3. Generate the figures (TikZ, journal style).** This writes pgfplots code
+**3. Generating the figures.** This writes pgfplots code
 with the data embedded into `paper/figures/tikz/`:
 
 ```bash
 python scripts/make_tikz.py paper/figures/tikz
 ```
-
-The default colour theme is `journal`. Other themes (`okabeito`, `tableau`,
-`dark2`, `grayscale`) are written to `paper/figures/tikz/themes/`; to switch,
-edit the last line of `paper/figures/tikz/styles.tex`.
-
-**4. Compile standalone figure PDFs.** Each figure becomes a self-contained
-`.tex` file and a vector PDF (plus a 300-dpi PNG if `pdftoppm` is installed)
-in `figures/`:
-
-```bash
-python scripts/make_standalone.py figures journal paper
-```
-
-| Figure | Content | Width |
-| --- | --- | --- |
-| `fig_system` | System model diagram | one column |
-| `fig_budget` | Information, fidelity and AoI vs budget | two columns |
-| `fig_channel` | Information vs latency and packet loss | one column |
-| `fig_calibration` | Reliability of the twin's uncertainty | one column |
-| `fig_link_adaptation` | Goodput vs BLER for CQI back-off rules | one column |
-
-## Reproducibility notes
-
-- All random draws (train/test splits, random policy, packet loss) use fixed
-  seeds, so repeated runs give identical results.
-- Policy thresholds are calibrated on the training sessions only, and all
-  metrics are computed on held-out test sessions.
-- The 3GPP CQI-to-efficiency mapping (TS 38.214, CQI table 1) used for link
-  adaptation is in `dtsync/metrics.py`.
 
 ## Dataset
 
